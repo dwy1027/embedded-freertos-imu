@@ -16,4 +16,4 @@ Requires compatible EFM32 board, LSM9DS1, Silicon Labs SDK and FreeRTOS. Selecte
 
 Portfolio maintainer: Wenyu Dong
 
-Publication note: Academic portfolio material; preserve original attribution and course provenance. Confirm redistribution permission and review personal data before public release.
+Publication note: Academic portfolio material; preserve original attribution and course provenance. 
