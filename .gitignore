@@ -1,0 +1,8 @@
+*.o
+*.elf
+*.bin
+*.out
+*.log
+.env
+.metadata/
+build/
