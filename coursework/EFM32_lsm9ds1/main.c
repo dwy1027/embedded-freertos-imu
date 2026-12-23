@@ -32,6 +32,8 @@ struct my_struct{
 struct my_struct s0;
 struct my_struct s1;
 #define ACCEL_ADDR 0xD6
+/* STATUS_REG (0x17) bit 0: accelerometer new data available (XLDA). */
+#define STATUS_XLDA 0x01
 QueueHandle_t queue;
 
 void LedBlink(void* param)
@@ -78,13 +80,17 @@ static void ReadAccelerometre(void *pParameters)
   //	- (00). Anti-aliasing filter bandwidth: : 408 Hz
   for (;; ) {
 	  BSP_I2C_ReadRegister(STATUS_REG_0, &status_data);
-	  while(status_data){
+	  /* Wait only while XLDA is set, and re-read STATUS_REG after each
+	   * sample. The previous loop tested the whole status byte and never
+	   * refreshed it, so a non-zero value could spin forever. */
+	  while (status_data & STATUS_XLDA) {
 		  BSP_I2C_ReadRegister(OUT_X_H_XL, &x_h_xl_data);
 		  BSP_I2C_ReadRegister(OUT_X_L_XL, &x_l_xl_data);
 		  x_xl_data = (x_h_xl_data << 8) | x_l_xl_data;
 		  //xQueueSend(queue, &count, 0);
 
 		  printf("Value = %d.\n", x_xl_data/180);
+		  BSP_I2C_ReadRegister(STATUS_REG_0, &status_data);
 	  }
     vTaskDelay(delay);
   }
