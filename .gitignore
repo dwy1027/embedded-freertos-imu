@@ -1,8 +1,31 @@
+# Build outputs
 *.o
+*.d
 *.elf
+*.axf
 *.bin
+*.hex
+*.map
+*.lst
 *.out
+*.su
+*.a
+
+# Logs and local environment
 *.log
 .env
+
+# IDE / vendor workspace leftovers
 .metadata/
+.mcuxpressoide_packages_support/
+.settings/
+.cproject
+.project
+*.launch
+Debug/
+Release/
 build/
+
+# OS
+.DS_Store
+Thumbs.db
